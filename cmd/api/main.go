@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/rieniter/orders-core/internal/user"
+	user "github.com/rieniter/orders-core/internal/user"
 )
 
 func helloWorld(w http.ResponseWriter, r *http.Request) {
