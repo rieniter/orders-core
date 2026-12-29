@@ -1,22 +1,15 @@
 package main
 
 import (
-	"fmt"
 	"log"
 	"net/http"
 	"time"
 
-	user "github.com/rieniter/orders-core/internal/user"
+	"github.com/rieniter/orders-core/internal/transport/httpx"
 )
 
-func helloWorld(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintln(w, "hello world")
-}
-
 func main() {
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /", helloWorld)
-	user.RegisterHandle(mux)
+	mux := httpx.NewRouter()
 
 	server := &http.Server{
 		Addr:         ":8080",

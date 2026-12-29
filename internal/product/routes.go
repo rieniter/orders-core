@@ -6,12 +6,12 @@ import (
 	"uuid"
 )
 
-func RegisterHandle(mux *http.ServeMux) {
-	mux.HandleFunc("GET /users", getUsersHandle)
-	mux.HandleFunc("GET /users/{id}", getUserByIDHanle)
+func RegisterHandles(mux *http.ServeMux) {
+	mux.HandleFunc("GET /products", getProductsHandle)
+	mux.HandleFunc("GET /products/{id}", getProductsByIDHanle)
 }
 
-func getUsersHandle(w http.ResponseWriter, r *http.Request) {
+func getProductsHandle(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-type", "application/json")
 	w.WriteHeader(http.StatusOK)
 
@@ -25,7 +25,7 @@ func getUsersHandle(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func getUserByIDHanle(w http.ResponseWriter, r *http.Request) {
+func getProductsByIDHanle(w http.ResponseWriter, r *http.Request) {
 	idStr := r.PathValue("id")
 	// Temp id as int
 	//id, err := strconv.Atoi(idStr)

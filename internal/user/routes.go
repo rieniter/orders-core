@@ -6,7 +6,7 @@ import (
 	"uuid"
 )
 
-func RegisterHandle(mux *http.ServeMux) {
+func RegisterHandles(mux *http.ServeMux) {
 	mux.HandleFunc("GET /users", getUsersHandle)
 	mux.HandleFunc("GET /users/{id}", getUserByIDHanle)
 }

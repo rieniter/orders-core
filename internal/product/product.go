@@ -7,11 +7,12 @@ import (
 
 type Product struct {
 	ID          uuid.UUID `json:"id"`
-	CategoryID  int       `json:"category_id"`
+	CategoryID  uint16    `json:"category_id"`
 	Name        string    `json:"name"`
 	Description string    `json:"description"`
-	UnitPrice   float64   `json:"unit_price"`
+	UnitPrice   int64     `json:"unit_price"`
 	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
 }
 
 // IsPrimary: Show Primary Image in list
@@ -23,4 +24,5 @@ type ProductImage struct {
 	SortOrder  int       `json:"sort_order"`
 	IsPrimary  bool      `json:"is_primary"`
 	CreatedAt  time.Time `json:"created_at"`
+	UpdatedAt  time.Time `json:"updated_at"`
 }
